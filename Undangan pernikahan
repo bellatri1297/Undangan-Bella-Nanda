@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Undangan Pernikahan – Bella & Ananda</title>
+  <meta name="description" content="Undangan pernikahan Bella Tri Astuti & Ananda Muhammad Ridho" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: sans-serif; }
+    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,0.75); }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800">
+  <!-- Musik (YouTube) -->
+  <div id="musicWrap" class="fixed right-3 bottom-3 z-50">
+    <button id="musicBtn" class="px-4 py-2 rounded-full shadow bg-violet-600 text-white">▶️ Musik</button>
+    <div id="playerPanel" class="hidden mt-2 p-2 rounded-2xl shadow glass">
+      <iframe id="ytPlayer" width="300" height="170" class="rounded-xl"
+        src="https://www.youtube.com/embed/2O9K7EabG3A?autoplay=1&mute=1&loop=1&playlist=2O9K7EabG3A"
+        title="Gunslinger - Avenged Sevenfold (Audio)" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+      <p class="text-xs text-zinc-600 mt-2">Musik: <em>Gunslinger</em> — Avenged Sevenfold</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="min-h-[80vh] flex flex-col items-center justify-center bg-gradient-to-br from-violet-100 to-fuchsia-100 text-center px-6">
+    <p class="uppercase tracking-widest text-sm">Undangan Pernikahan</p>
+    <h1 class="mt-4 text-4xl font-extrabold">Bella & Ananda</h1>
+    <p class="mt-4 text-lg">Minggu, 9 November 2025 • Perbaungan</p>
+    <div class="mt-8 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white shadow-md">
+      <span class="text-sm font-semibold">Menuju resepsi:</span>
+      <span id="countdown" class="text-sm font-mono"></span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    <!-- Salam -->
+    <section class="mb-12 text-center">
+      <p>Assalamu'alaikum warahmatullahi wabarakatuh,</p>
+      <p class="mt-3">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.</p>
+      <h2 class="mt-8 text-2xl font-bold">Bella Tri Astuti</h2>
+      <span>&</span>
+      <h2 class="text-2xl font-bold">Ananda Muhammad Ridho</h2>
+    </section>
+
+    <!-- Detail Acara -->
+    <section id="acara" class="mb-16">
+      <h3 class="text-xl font-bold mb-4">Detail Acara</h3>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="p-6 rounded-2xl bg-white shadow">
+          <h4 class="text-lg font-semibold">Akad Nikah</h4>
+          <p class="mt-2">Senin, 3 November 2025</p>
+          <p>Kantor KUA Kecamatan Perbaungan</p>
+          <a class="text-violet-700 underline" target="_blank" href="https://www.google.com/maps/search/?api=1&query=KUA+Kecamatan+Perbaungan">Lihat di Maps</a>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow">
+          <h4 class="text-lg font-semibold">Resepsi</h4>
+          <p class="mt-2">Minggu, 9 November 2025</p>
+          <p>Pukul 10.00 WIB s/d Selesai</p>
+          <p>Dusun Pala No 188, Desa Melati II, Kec. Perbaungan, Kab. Serdang Bedagai</p>
+          <a class="text-violet-700 underline" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dusun+Pala+No+188+Desa+Melati+II+Perbaungan">Lihat di Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Online -->
+    <section id="gift" class="mb-16 text-center">
+      <h3 class="text-xl font-bold mb-4">Kado Pernikahan</h3>
+      <p class="mb-4">Doa restu Anda adalah hadiah terbaik. Namun jika ingin memberikan tanda kasih, dapat melalui rekening berikut:</p>
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-white shadow">
+          <p class="font-semibold">Bank BCA</p>
+          <p>No. Rekening: <span id="rekBCA" class="font-mono">1234567890</span></p>
+          <p>a.n. Bella Tri Astuti</p>
+          <button onclick="copyRek('rekBCA')" class="mt-2 px-3 py-1 text-sm rounded-lg bg-violet-600 text-white hover:bg-violet-700">Salin</button>
+        </div>
+        <div class="p-4 rounded-xl bg-white shadow">
+          <p class="font-semibold">Bank Mandiri</p>
+          <p>No. Rekening: <span id="rekMandiri" class="font-mono">9876543210</span></p>
+          <p>a.n. Ananda Muhammad Ridho</p>
+          <button onclick="copyRek('rekMandiri')" class="mt-2 px-3 py-1 text-sm rounded-lg bg-violet-600 text-white hover:bg-violet-700">Salin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penutup -->
+    <section class="text-center">
+      <p class="mb-6">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+      <p class="font-semibold">Wassalamu'alaikum warahmatullahi wabarakatuh</p>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-sm text-zinc-500">
+    © 2025 Bella & Ananda. All Rights Reserved.
+  </footer>
+
+  <!-- Script Musik -->
+  <script>
+    const btn = document.getElementById("musicBtn");
+    const panel = document.getElementById("playerPanel");
+    btn.addEventListener("click", () => {
+      panel.classList.toggle("hidden");
+    });
+  </script>
+
+  <!-- Copy Rekening -->
+  <script>
+    function copyRek(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Nomor rekening berhasil disalin: " + text);
+      });
+    }
+  </script>
+
+  <!-- Countdown -->
+  <script>
+    const countdownEl = document.getElementById("countdown");
+    const targetDate = new Date("Nov 9, 2025 10:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        countdownEl.innerText = "Acara sudah dimulai 🎉";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.innerText = `${days}h ${hours}j ${minutes}m ${seconds}d`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
